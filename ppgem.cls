@@ -1,15 +1,15 @@
 % -------------------------------------------------------------------
 %  @LaTeX-class-file{
-%     filename        = "ppgia.cls",
+%     filename        = "ppgem.cls",
 %     codetable       = "ISO/ASCII",
-%     keywords        = "LaTeX, PUCPR, PPGIa, Thesis, Dissertation",
-%     docstring       = "Class for a PPGIa/PUCPR thesis or dissertation.",
-%     version         = "v1",
-%	  author          = "Jean Paul Barddal"}
+%     keywords        = "LaTeX, PUCPR, PPGEM, Thesis, Dissertation",
+%     docstring       = "Class for a PPGEM/PUCPR thesis or dissertation.",
+%     version         = "v0.0.1",
+%	  author          = "William Schineider Rabelo"}
 % --------------------------------------------------------------------
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ppgia}[PPGIa Dissertation and Thesis Class]
+\ProvidesClass{ppgem}[PPGEM Dissertation and Thesis Class]
 
 % -- GENERAL SETUP --
 
@@ -121,7 +121,6 @@
 % programa
 \def\cidade#1{\gdef\@cidade{#1}}
 
-
 % define tipo do Titulo (mestrado ou doutorado)
 % define tb o tipo do titulo (Mestrado ou Doutorado)
 % e tb o tipodocumentoextenso (Dissertação ou Tese)
@@ -130,79 +129,79 @@
 	% msc
 	\ifthenelse{\equal{#1}{msc}}{
 		\ifthenelse{\equal{\@idioma}{pt-br}}{
-			\gdef\@tipotitulocompleto{Mestrado em Informática}
+			\gdef\@tipotitulocompleto{Mestrado em Engenharia Mecânica}
 			\gdef\@tipotitulo{Mestre}
 			\gdef\@tipodocumentoextenso{Dissertação}			
 		}{ %en-us
-			\gdef\@tipotitulocompleto{Masters in Informatics}
+			\gdef\@tipotitulocompleto{Masters in Mechanical Engineering}
 			\gdef\@tipotitulo{Master}
-			\gdef\@tipodocumentoextenso{Dissertation}
+			\gdef\@tipodocumentoextenso{Thesis}
 		}
 	}{ 
 		% phd
 		\ifthenelse{\equal{#1}{phd}}{ 
 			\ifthenelse{\equal{\@idioma}{pt-br}}{
-				\gdef\@tipotitulocompleto{Doutorado em Informática}
+				\gdef\@tipotitulocompleto{Doutorado em Engenharia Mecânica}
 				\gdef\@tipotitulo{Doutor}
 				\gdef\@tipodocumentoextenso{Tese}
 			}{ %en-us
-				\gdef\@tipotitulocompleto{Doctorate in Informatics}
-				\gdef\@tipotitulo{Doctor}
-				\gdef\@tipodocumentoextenso{Thesis}
+				\gdef\@tipotitulocompleto{PhD in Mechanical Engineering}
+				\gdef\@tipotitulo{PhD}
+				\gdef\@tipodocumentoextenso{Dissertation}
 			}
 		}{ 
 			% pdm
 			\ifthenelse{\equal{#1}{pdm}}{
 				\ifthenelse{\equal{\@idioma}{pt-br}}{
-					\gdef\@tipotitulocompleto{Mestrado em Informática}
+					\gdef\@tipotitulocompleto{Mestrado em Engenharia Mecânica}
 					\gdef\@tipotitulo{Mestre}
 					\gdef\@tipodocumentoextenso{Projeto de Dissertação}	
 				}{ %en-us
-					\gdef\@tipotitulocompleto{Masters in Informatics}
+					\gdef\@tipotitulocompleto{Masters in Mechanical Engineering}
 					\gdef\@tipotitulo{Master}
-					\gdef\@tipodocumentoextenso{Dissertation Project}
+					\gdef\@tipodocumentoextenso{Thesis Project}
 				}
 			}{
 				% pdd
 				\ifthenelse{\equal{\@idioma}{pt-br}}{
-					\gdef\@tipotitulocompleto{Doutorado em Informática}
+					\gdef\@tipotitulocompleto{Doutorado em Engenharia Mecânica}
 					\gdef\@tipotitulo{Doutor}
 					\gdef\@tipodocumentoextenso{Projeto de Tese}
 				}{ %en-us
-					\gdef\@tipotitulocompleto{Doctorate in Informatics}
-					\gdef\@tipotitulo{Doctor}
-					\gdef\@tipodocumentoextenso{Thesis Project}
+					\gdef\@tipotitulocompleto{PhD in Mechanical Engineering}
+					\gdef\@tipotitulo{PhD}
+					\gdef\@tipodocumentoextenso{Dissertation Project}
 				}
 			}
 		}
 	}
 %	\ifthenelse{\equal{#1}{msc}}{
 %		\ifthenelse{\equal{\@idioma}{pt-br}}{
-%			\gdef\@tipotitulocompleto{Mestrado em Informática}
+%			\gdef\@tipotitulocompleto{Mestrado em Engenharia Mecânica}
 %			\gdef\@tipotitulo{Mestre}
 %			\gdef\@tipodocumentoextenso{Dissertação}			
 %		}{ %en-us
-%			\gdef\@tipotitulocompleto{Masters in Informatics}
+%			\gdef\@tipotitulocompleto{Masters in Engenharia Mecânica}
 %			\gdef\@tipotitulo{Master}
-%			\gdef\@tipodocumentoextenso{Dissertation}
+%			\gdef\@tipodocumentoextenso{Thesis}
 %		}
 %	}{ %phd 
 %		\ifthenelse{\equal{\@idioma}{pt-br}}{
-%			\gdef\@tipotitulocompleto{Doutorado em Informática}
+%			\gdef\@tipotitulocompleto{Doutorado em Engenharia Mecânica}
 %			\gdef\@tipotitulo{Doutor}
 %			\gdef\@tipodocumentoextenso{Tese}
 %		}{ %en-us
-%			\gdef\@tipotitulocompleto{Doctorate in Informatics}
-%			\gdef\@tipotitulo{Doctor}
-%			\gdef\@tipodocumentoextenso{Thesis}
+%			\gdef\@tipotitulocompleto{PhD in Mechanical Engineering}
+%			\gdef\@tipotitulo{PhD}
+%			\gdef\@tipodocumentoextenso{Dissertation}
 %		}	
 %	}	
 	\ifthenelse{\equal{\@idioma}{pt-br}}{
-		\gdef\@majorfield{Ciência da Computação}
-		\gdef\ALG@name{Algoritmo}
+		\gdef\@majorfield{Engenharia e Ciências Térmicas}
+		\gdef\ALG@name{Energia e Engenharia Térmica}
 	}{ %en-us
-		\gdef\@majorfield{Computer Science}
-		\gdef\ALG@name{Algorithm}
+		\gdef\@majorfield{Thermal Science and Engineering}
+		\gdef\ALG@name{Energy and Thermal Engineering}
 	}
 	% definindo o nome para o sumário
 	\ifthenelse{\equal{\@idioma}{pt-br}}{
@@ -220,8 +219,6 @@
 		\RequirePackage[english]{babel}	
 	}	
 }
-
-
 
 %\def\msc{\gdef\@tipodocumento{Mestrado}}
 %\def\phd{\gdef\@tipodocumento{Doutorado}}
@@ -276,8 +273,6 @@
 \renewenvironment{quote}
     {\itshape\savedquote}
     {\endsavedquote}
-
-
 
 % -- HEADERS AND FOOTERS --
 
@@ -339,7 +334,6 @@
   \fancyfoot[C]{\thepage}
 }
 
-
 % -- Omissor de listagens não usadas
 \usepackage[figure,table,quadro,algorithm,lstlisting]{totalcount}
 \newcommand\conditionalLoFigures{%
@@ -353,9 +347,6 @@
 \newcommand\conditionalLoCodigos{%
   \iftotallstlistings\lstlistoflistings\addcontentsline{toc}{chapter}{\lstlistlistingname}\fi}
   
-
-
-
 % -- FRONTMATTER --
 
 \renewcommand{\frontmatter} {
@@ -477,12 +468,7 @@
   \acronyms
 }
 
-
-
 % -- TITLE/COVER --
-
-% insert watermark
-\RequirePackage{watermark}
 
 \renewcommand{\maketitle} {
   %set custom geometry
@@ -498,14 +484,6 @@
 
   % set head width
   \setlength{\headwidth}{\textwidth}
-
-  % set watermark
-  \thiswatermark{
-    \centering
-    \put(-400,-650) {
-      \includegraphics[width=1.4\linewidth]{template/PUCPR_watermark}
-    }
-  }
 
   % set academic year in footer
   \cfoot{\normalsize\textsc{\@cidade \\ \@ano}}
@@ -754,14 +732,6 @@
   % set head width
   \setlength{\headwidth}{\textwidth}
 
-  % set watermark
-%  \thiswatermark{
-%    \centering
-%    \put(-400,-650) {
-%      \includegraphics[width=1.4\linewidth]{template/PUCPR_watermark}
-%    }
-%  }
-
   % set academic year in footer
   \cfoot{\normalsize\textsc{\@cidade \\ \@ano}}
 
@@ -801,7 +771,7 @@
 	\begin{flushright}
 		\begin{minipage}{80mm}
 			\ifthenelse{\equal{\@idioma}{pt-br}}{
-				\normalsize \@tipodocumentoextenso ~apresentada ao Programa de Pós-Graduação em Informática como requisito parcial para obtenção do título de \@tipotitulo ~em Informática.\\
+				\normalsize \@tipodocumentoextenso ~apresentada ao Programa de Pós-Graduação em Engenharia Mecânica como requisito parcial para obtenção do título de \@tipotitulo ~em Engenharia Mecânica.\\
 				\textsc{\textbf{Área de Concentração}}: \@majorfield\\				
 				\textsc{\textbf{Orientador}: \@orientador} \\
 				% co-orientador (se houver)
@@ -812,7 +782,7 @@
 					\textsc{\textbf{Co-orientador}: \@coorientador} \\
 				}			
 			}{ %en-us
-				\normalsize \@tipodocumentoextenso ~presented to the \textit{Programa de Pós-Graduação em Informática} as a partial requirement for the degree of  \@tipotitulo ~in Informatics.\\
+				\normalsize \@tipodocumentoextenso ~presented to the \textit{Mechanical Engineering Graduate Program} as a partial requirement for the degree of  \@tipotitulo ~in Mechanical Engineering.\\
 				\textsc{\textbf{Major Field}}: \@majorfield\\
 				\textsc{\textbf{Supervisor}: \@orientador} \\
 				% co-orientador (se houver)
