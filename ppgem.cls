@@ -114,12 +114,22 @@
 
 % universidade
 \def\universidade#1{\gdef\@universidade{#1}}
+\def\university#1{\gdef\@university{#1}}
 
 % programa
 \def\programa#1{\gdef\@programa{#1}}
+\def\program#1{\gdef\@program{#1}}
 
-% programa
+% escola
+\def\escola#1{\gdef\@escola{#1}}
+\def\school#1{\gdef\@school{#1}}
+
+% cidade
 \def\cidade#1{\gdef\@cidade{#1}}
+
+% mes
+\def\mes#1{\gdef\@mes{#1}}
+\def\month#1{\gdef\@month{#1}}
 
 % define tipo do Titulo (mestrado ou doutorado)
 % define tb o tipo do titulo (Mestrado ou Doutorado)
@@ -175,27 +185,7 @@
 			}
 		}
 	}
-%	\ifthenelse{\equal{#1}{msc}}{
-%		\ifthenelse{\equal{\@idioma}{pt-br}}{
-%			\gdef\@tipotitulocompleto{Mestrado em Engenharia Mecânica}
-%			\gdef\@tipotitulo{Mestre}
-%			\gdef\@tipodocumentoextenso{Dissertação}			
-%		}{ %en-us
-%			\gdef\@tipotitulocompleto{Masters in Engenharia Mecânica}
-%			\gdef\@tipotitulo{Master}
-%			\gdef\@tipodocumentoextenso{Thesis}
-%		}
-%	}{ %phd 
-%		\ifthenelse{\equal{\@idioma}{pt-br}}{
-%			\gdef\@tipotitulocompleto{Doutorado em Engenharia Mecânica}
-%			\gdef\@tipotitulo{Doutor}
-%			\gdef\@tipodocumentoextenso{Tese}
-%		}{ %en-us
-%			\gdef\@tipotitulocompleto{PhD in Mechanical Engineering}
-%			\gdef\@tipotitulo{PhD}
-%			\gdef\@tipodocumentoextenso{Dissertation}
-%		}	
-%	}	
+
 	\ifthenelse{\equal{\@idioma}{pt-br}}{
 		\gdef\@majorfield{Engenharia e Ciências Térmicas}
 		\gdef\ALG@name{Energia e Engenharia Térmica}
@@ -219,9 +209,6 @@
 		\RequirePackage[english]{babel}	
 	}	
 }
-
-%\def\msc{\gdef\@tipodocumento{Mestrado}}
-%\def\phd{\gdef\@tipodocumento{Doutorado}}
 
 % ano
 \def\ano#1{\gdef\@ano{#1}}
@@ -378,7 +365,7 @@
   % custom titles
   
   \ifthenelse{\equal{\@idioma}{pt-br}}{
-  	  \renewcommand{\contentsname}{Sumário}
+  	\renewcommand{\contentsname}{Sumário}
 	  \renewcommand{\listfigurename}{Lista de Figuras}
 	  \renewcommand{\listtablename}{Lista de Tabelas}
 	  %\renewcommand{\listquadroname}{Lista de Quadros}
@@ -408,7 +395,7 @@
   \citationpage
 
   % reseta contadores de página para iniciar daqui  
-%  \pagestyle{plainheader}
+  % \pagestyle{plainheader}
   \setcounter{page}{1}  
   
   % insert abstract
@@ -418,7 +405,7 @@
   \acknowledgments
 
 	% initializes the counter
-%  \setcounter{page}{1}
+  % \setcounter{page}{1}
   % insert table of contents
   \tableofcontents  
   %\clearpage
@@ -428,43 +415,43 @@
   %\listoffigures
   \conditionalLoFigures
     
-
   % insert list of tables
   \phantomsection
-%  \setcounter{page}{13}
-%  \listoftables
+  % \setcounter{page}{13}
+  % \listoftables
 	\conditionalLoTables
-%  \addcontentsline{toc}{chapter}{\listtablename}  
-%  \clearpage
+  % \addcontentsline{toc}{chapter}{\listtablename}  
+  % \clearpage
 
   % inserts list of charts
   \phantomsection
-%  \setcounter{page}{17}
+  % \setcounter{page}{17}
 	\conditionalLoQuadros
-%  \listofquadros
-%   \addcontentsline{toc}{chapter}{\listquadroname} 
+  % \listofquadros
+  % \addcontentsline{toc}{chapter}{\listquadroname} 
+  
   \clearpage
 
   % insert list of algorithms
   \phantomsection
-%  \setcounter{page}{15}
-%  \listofalgorithms
+  % \setcounter{page}{15}
+  % \listofalgorithms
 	\conditionalLoAlgoritmos
-%  \addcontentsline{toc}{chapter}{\listalgorithmname}
+  % \addcontentsline{toc}{chapter}{\listalgorithmname}
 
   \clearpage
-
 
   % insert list of code snippets
   \phantomsection
-%  \setcounter{page}{19}
-%  \lstlistoflistings
-%  \addcontentsline{toc}{chapter}{\lstlistlistingname}
+  %\setcounter{page}{19}
+  %\lstlistoflistings
+  %\addcontentsline{toc}{chapter}{\lstlistlistingname}
 	\conditionalLoCodigos
+
   \clearpage
 
   % insert list of abbreviations/acronyms
-%  \setcounter{page}{21}
+  % \setcounter{page}{21}
   \acronyms
 }
 
@@ -486,62 +473,67 @@
   \setlength{\headwidth}{\textwidth}
 
   % set academic year in footer
-  \cfoot{\normalsize\textsc{\@cidade \\ \@ano}}
+  \ifthenelse{\equal{\@idioma}{pt-br}}{
+  	\cfoot{\normalsize\textsc{
+          \textbf{\@cidade} \\
+          \textbf{\@mes}, \textbf{\@ano}}}
+  }{ %en-us
+	  \cfoot{\normalsize\textsc{
+          \textbf{\@cidade} \\
+          \textbf{\@month}, \textbf{\@ano}}}
+  }
+  
+  % set university logo in header
 
-  % set brands in header
-%  \lhead{
-%    \includegraphics[height=3cm]{template/ltunipd}
-%  }
-  \rhead{
-    \includegraphics[height=4cm]{template/PUCPR_logo}
+  \chead{
+    \includegraphics[height=4cm]{template/PUCPR_logo_2}
   }
 
   % content
   \begin{center}
 
     % parte superior
-%    \null \vspace{\stretch{2}}
-	\null\vspace{\stretch{-2}}
-    \normalsize\textsc{
-      \@universidade\\
-      \@programa \\
-      %\@tipotitulocompleto\\
-    } 
+	\null\vspace{\stretch{-0.1}}
+    
+  \ifthenelse{\equal{\@idioma}{pt-br}}{
+  	\normalsize\textsc{
+      \large{\textbf{\@universidade}}\\
+      {
+        \fontsize{14}{16}
+        \selectfont
+        \textbf{\@escola}\\
+        \textbf{\@programa}
+      }\\
+    }
+  }{ %en-us
+	  \normalsize\textsc{
+      \large{\textbf{\@university}}\\
+      {
+        \fontsize{14}{16}
+        \selectfont
+        \textbf{\@school}\\
+        \textbf{\@program}
+      }\\
+    }
+  }
 
-    % title
-    \vspace{\stretch{2}}
-    \LARGE\textbf{\@title} \\
-    \vspace{\stretch{2}}
-
-    % authors, advisors etc...
-    \doublespacing
+  % author
+  \vspace{7em}
 
 	\begin{center}
-		\large{\textbf{\@author}} 
-		\vspace{\stretch{2}}
-		
-		\ifthenelse{\equal{\@idioma}{pt-br}}{\textsc{Orientador}}{\textsc{Supervisor}} \\
-		\large{\textbf{\@orientador}} \\		
-		% co-orientador (se houver)
-		\ifthenelse{\equal{\@coorientador}{\@empty}}{
-		~ % nao faz nada caso seja vazio
-		}{
-			% adiciona os dados do co-orientador
-			\ifthenelse{\equal{\@idioma}{pt-br}}{\textsc{Co-orientador}}{\textsc{Co-Supervisor}} \\
-	        \large{\textbf{\@coorientador}} \\
-	        \small
-	        \@coorientadorUniversidade \\
-		}
-%		\ifx\@coorientador\empty \else
-%%        	~\\
+	\normalsize{\@author}
 
-%    	\fi
+  % title
+  \vspace{2em}
+
+  \vspace{\stretch{2}}
+  \LARGE\textbf{\@title} \\
+  \vspace{\stretch{2}}
+
 	\end{center}
     \vspace{\stretch{1}} \null
   \end{center}
 
-  % restore defaults
-  %\cleardoublepage
   \clearpage
   \restoregeometry
   \onehalfspacing
@@ -549,10 +541,10 @@
 
 % -- FICHA CATALOGRAFICA
 \newcommand{\pathfichacatalografica}[1]{
-	\gdef\@pathfichacatalografica{#1}
+  \gdef\@pathfichacatalografica{#1}
 }
 
-\gdef\@pathfichacatalografica{NONE}
+\gdef\@pathfichacatalografica{./catalogacao}
 
 \newcommand{\fichacatalografica}[0]{
 	\ifthenelse{\equal{\@pathfichacatalografica}{NONE}}{
@@ -567,15 +559,10 @@
 			Espaço dedicado para a ficha catalográfica. Não alterar.
 		\end{center}
 		\vfill
-%		\clearpage
 	}{		
-%		\newpage
-%		\thispagestyle{empty}
-%		\phantomsection
-		\cfoot{}
+    \chead{} % limpa logo da puc no head
+  	\cfoot{}
 		\rhead{}
-%		~\\
-%		\clearpage
 		\begin{figure}[hbt!]
 			\vspace*{-2cm}
 			\hspace*{-2cm}
@@ -585,17 +572,15 @@
 				}
     	    \end{center}
 		\end{figure}
-%		\clearpage
 	}
 }
-
 
 % -- DECLARACAO DE DEFESA
 \newcommand{\pathdeclaracaoconclusao}[1]{
 	\gdef\@pathdeclaracaoconclusao{#1}
 }
 
-\gdef\@pathdeclaracaoconclusao{NONE}
+\gdef\@pathdeclaracaoconclusao{./declaracao_defesa}
 
 \newcommand\paginadeclaracaoconclusao[0]{
 	\ifthenelse{\equal{\@pathdeclaracaoconclusao}{NONE}}{
@@ -606,24 +591,15 @@
 		\cfoot{}
 		\rhead{}
 		~\\
-%		\clearpage
 
-%		\clearpage
-%		\vfill
 		\begin{center}
 			Espaço dedicado para a declaração de conclusão emitida pelo programa. Não alterar.
 		\end{center}
-%		\vfill
+  	%\vfill
 		\clearpage
 	}{
 		% imprime a declaracao em pagina cheia
-%		\newpage
-		\thispagestyle{empty}
-		\phantomsection
-		\cfoot{}
-		\rhead{}
-		~\\
-%		\clearpage
+
 		\begin{figure}[hbt!]
 			\vspace*{-2cm}
 			\hspace*{-2cm}
@@ -638,85 +614,8 @@
 
 }
 
-%%%%%% INFORMATIONS %%%%%%
+% -- CONTRACAPA
 
-%\newcommand\informations[6]{%
-%   \if@twoside
-%     \clearpage
-%   \else
-%     \cleardoublepage
-%   \fi
-%
-%%   \thispagestyle{empty}
-%%   ~\\
-%%   \vfill
-%%   \vfill
-%
-%%   \begin{center}
-%%      \begin{minipage}{140mm}
-%%         \hsize=135mm
-%%         \textwidth=\hsize
-%%         \linewidth=\hsize
-%%         \framebox[140mm]{%
-%%            \vbox{%
-%%           \noindent #1, #2\\\@title. \@address, \@date. \vskip2\baselineskip
-%%           \@texttype\ - \@university . Programa de Pós-Graduação em Informática. \vskip2\baselineskip 1. #3 2. #4 3. #5 I.\@university. Escola Politécnica. Programa de Pós-Graduação em Informática II - t
-%%            }
-%%         }
-%%      \end{minipage}
-%%   \end{center}
-%
-%
-%	% CATALOGACAO	
-%	\begin{figure}[hbt!]
-%		\vspace*{-2cm}
-%		\hspace*{-2cm}
-%        \begin{center}
-%			\makebox[\linewidth]{
-%				\includegraphics[width=208mm]{catalogacao}   
-%			}
-%        \end{center}
-%	\end{figure}
-%
-%   \if@twoside
-%   \else
-%     \newpage
-%     \thispagestyle{empty}
-%     \ifx&#6&%
-%        \mbox{}
-%     \else
-%        \begin{figure}[hbt!]
-%		\vspace*{-2cm}
-%		\hspace*{-2cm}
-%        \begin{center}
-%			\makebox[\linewidth]{
-%				\includegraphics[width=208mm]{#6}   
-%			}
-%        \end{center}
-%        \end{figure}
-%     \fi
-%     \clearpage
-%     \newpage
-%	 \thispagestyle{empty}
-%     ~\\
-%	 \vfill
-%	 \vfill
-%	 
-%	 This thesis was prepared with \LaTeX. 
-%	 The bibliography created using \BibTeX~and the abn\TeX2 style.
-%	 Please respect the license required by the author and cite his works appropriately.
-%	 \\
-%    \begin{center}
-%	 Jean Paul Barddal - 2019 \\ \doclicenseThis
-%	 \end{center}
-%   \fi
-%   \newpage
-%   \pagestyle{plainheader}
-%   \setcounter{page}{1}
-%}
-
-
-% contracapa
 \def\backcover{
   %set custom geometry
   \newgeometry{
@@ -730,50 +629,69 @@
   }
 
   % set head width
+  \chead{} % limpra logo da puc no head
   \setlength{\headwidth}{\textwidth}
 
   % set academic year in footer
-  \cfoot{\normalsize\textsc{\@cidade \\ \@ano}}
-
-  % set brands in header
-%  \lhead{
-%    \includegraphics[height=3cm]{template/ltunipd}
-%  }
-%  \rhead{
-%    \includegraphics[height=4cm]{template/PUCPR_logo}
-%  }
+  \ifthenelse{\equal{\@idioma}{pt-br}}{
+  	\cfoot{\normalsize\textsc{
+          \textbf{\@cidade} \\
+          \textbf{\@mes}, \textbf{\@ano}}}
+  }{ %en-us
+	  \cfoot{\normalsize\textsc{
+          \textbf{\@cidade} \\
+          \textbf{\@month}, \textbf{\@ano}}}
+  }
 
   % content
   \begin{center}
 
     % parte superior
-%    \null \vspace{\stretch{2}}
-	\null\vspace{\stretch{-2}}
-    \normalsize\textsc{
-      \@universidade\\
-      \@programa \\
-      %\@tipotitulocompleto\\
-    } 
-
-    % title
-    \vspace{\stretch{2}}
-    \LARGE\textbf{\@title} \\
-    \vspace{\stretch{2}}
+    \null\vspace{\stretch{-2.5}}
+    \ifthenelse{\equal{\@idioma}{pt-br}}{
+  	  \normalsize\textsc{
+        \large{\textbf{\@universidade}}\\
+        {
+          \fontsize{14}{16}
+          \selectfont
+          \textbf{\@escola}\\
+          \textbf{\@programa}
+        }\\
+    }
+    }{ %en-us
+      \normalsize\textsc{
+        \large{\textbf{\@university}}\\
+        {
+          \fontsize{14}{16}
+          \selectfont
+          \textbf{\@school}\\
+          \textbf{\@program}
+        }\\
+      }
+    }
 
     % authors, advisors etc...
     \doublespacing
 
-	\begin{center}
-		\large{\textbf{\@author}} 
+	  \begin{center}
+    \vspace{\stretch{2}}
+		\normalsize{\@author} 
 		\vspace{\stretch{2}}
+
+    % title
+    \LARGE\textbf{\@title} \\
+    \vspace{\stretch{2}}
+
 	\end{center}
 
 	\begin{flushright}
 		\begin{minipage}{80mm}
-			\ifthenelse{\equal{\@idioma}{pt-br}}{
-				\normalsize \@tipodocumentoextenso ~apresentada ao Programa de Pós-Graduação em Engenharia Mecânica como requisito parcial para obtenção do título de \@tipotitulo ~em Engenharia Mecânica.\\
+      \fontsize{10pt}{12pt}\selectfont
+      \ifthenelse{\equal{\@idioma}{pt-br}}{
+				\@tipodocumentoextenso ~apresentada ao Programa de Pós-Graduação em Engenharia Mecânica como requisito parcial para obtenção do título de \@tipotitulo ~em Engenharia Mecânica.\\
 				\textsc{\textbf{Área de Concentração}}: \@majorfield\\				
-				\textsc{\textbf{Orientador}: \@orientador} \\
+				\vspace{\baselineskip} \\
+        \textsc{\textbf{Orientador}: \@orientador} \\
 				% co-orientador (se houver)
 				\ifthenelse{\equal{\@coorientador}{\@empty}}{
 					~ % nao faz nada caso seja vazio
@@ -782,9 +700,11 @@
 					\textsc{\textbf{Co-orientador}: \@coorientador} \\
 				}			
 			}{ %en-us
-				\normalsize \@tipodocumentoextenso ~presented to the \textit{Mechanical Engineering Graduate Program} as a partial requirement for the degree of  \@tipotitulo ~in Mechanical Engineering.\\
+        \fontsize{10pt}{12pt}\selectfont
+				\@tipodocumentoextenso ~presented to the \textit{Mechanical Engineering Graduate Program} as a partial requirement for the degree of  \@tipotitulo ~in Mechanical Engineering.\\
 				\textsc{\textbf{Major Field}}: \@majorfield\\
-				\textsc{\textbf{Supervisor}: \@orientador} \\
+				\vspace{\baselineskip} \\
+        \textsc{\textbf{Supervisor}: \@orientador} \\
 				% co-orientador (se houver)
 				\ifthenelse{\equal{\@coorientador}{\@empty}}{
 					~ % nao faz nada caso seja vazio
@@ -797,15 +717,36 @@
 	\end{flushright}
     \vspace{\stretch{1}} \null
   \end{center}
-
-  % restore defaults
-  %\cleardoublepage
-%  \clearpage
   \restoregeometry
   \onehalfspacing
 }
 
+% -- ACKNOWLEDGMENTS --
+\newcommand{\acknowledgments} {
+  \phantomsection
+  \chapter*{\acknowledgmentsname}
+  \input{frontmatter/agradecimentos}
+}
 
+% -- CITATION PAGE --
+\newcommand{\citationpage} {
+  % set empty style for this page (no headers and footers)
+  \thispagestyle{empty}
+
+  \phantomsection
+  
+  % \null \vspace{\stretch{1}}
+  \null \vfill
+
+  \begin{flushright}
+    \input{frontmatter/citation}
+  \end{flushright}
+
+  % \vspace{\stretch{4}} \null
+  
+  % insert pages for alignment
+  \clearpage
+}
 
 % -- DEDICATION --
 
@@ -816,39 +757,18 @@
 
   \phantomsection
   
-%  \null \vspace{\stretch{1}}
+  % \null \vspace{\stretch{1}}
   \null \vfill
 
   \begin{flushright}
     \input{frontmatter/dedication}
   \end{flushright}
 
-%  \vspace{\stretch{4}} \null
+  % \vspace{\stretch{4}} \null
   
   % insert pages for alignment
   \clearpage
 }
-
-% -- CITATION PAGE --
-\newcommand{\citationpage} {
-  % set empty style for this page (no headers and footers)
-  \thispagestyle{empty}
-
-  \phantomsection
-  
-%  \null \vspace{\stretch{1}}
-  \null \vfill
-
-  \begin{flushright}
-    \input{frontmatter/citation}
-  \end{flushright}
-
-%  \vspace{\stretch{4}} \null
-  
-  % insert pages for alignment
-  \clearpage
-}
-  
 
 % -- ACRONYMS/ABBREVIATIONS --
 
@@ -862,15 +782,6 @@
   \input{frontmatter/glossary}
   \clearpage
 }
-
-
-% -- ACKNOWLEDGMENTS --
-\newcommand{\acknowledgments} {
-  \phantomsection
-  \chapter*{\acknowledgmentsname}
-  \input{frontmatter/agradecimentos}
-}
-
 
 % -- ABSTRACT --
 \newenvironment{abstract}{
@@ -903,7 +814,7 @@
 
 \newcommand{\abstractpage} {
 	% set empty style for this page (no headers and footers)
-%	\thispagestyle{empty}
+  %	\thispagestyle{empty}
 	\ifthenelse{\equal{\@idioma}{pt-br}}{
 		% apresenta pt-br e dps en-us
 		\input{frontmatter/resumo}		
@@ -917,8 +828,6 @@
 		\clearpage
 	}
 }
-
-
 
 % -- MAIN MATTER --
 
@@ -935,8 +844,6 @@
   \setcounter{chapter}{0}
 }
 
-
-
 % -- BACKMATTER --
 
 \renewcommand{\backmatter}{
@@ -945,16 +852,16 @@
 
   % add references
   \addcontentsline{toc}{chapter}{\bibname}
-%  \printbibliography
+  % \printbibliography
   \bibliographystyle{abntex2-alf}
   \bibliography{references.bib}
   
   \clearpage
   \phantomsection
 
-%  % add acknowledgments
-%  \addcontentsline{toc}{chapter}{\acknowledgmentsname}
-%  \acknowledgments
+  % add acknowledgments
+  % \addcontentsline{toc}{chapter}{\acknowledgmentsname}
+  % \acknowledgments
 }
 
 % -- CODE SNIPPETS --
@@ -987,5 +894,3 @@
 }
 
 \lstset{style=codeSnippet}
-
-  
