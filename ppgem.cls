@@ -14,17 +14,18 @@
 % -- GENERAL SETUP --
 
 % type
-\LoadClass[12pt, a4paper, oneside]{book}
+\LoadClass[12pt,a4paper,oneside]{book}
 
 % page geometry
 \RequirePackage[
+  a4paper,
   headheight=2cm,
-  top=3.5cm,
-  bottom=3.5cm,
+  top=3cm,
+  left=3cm,
+  right=2cm,
+  bottom=2cm,
   footskip=1.5cm,
-  footnotesep=1cm,
-  %twoside,
-  a4paper
+  footnotesep=1cm
 ]{geometry}
 
 % export in PDF/X, PDF/A, etc...
@@ -76,6 +77,7 @@
 %\RequirePackage{algorithmic}
 \usepackage{algpseudocode}
 
+
 % code snippets
 \RequirePackage{listings}
 
@@ -106,6 +108,7 @@
 	\if@twocolumn \@restonecoltrue \onecolumn \else \@restonecolfalse \fi \chapter *{\listquadroname }\@mkboth {\MakeUppercase \listquadroname }{\MakeUppercase \listquadroname }\@starttoc {\ext@quadro}\if@restonecol \twocolumn \fi
 }
 \let\l@quadro\l@figure % layout of list is the same as for figures
+\let\l@algorithm\l@figure % layout of list is the same as for figures
 
 % -- DEFINITIONS --
 
@@ -188,10 +191,10 @@
 
 	\ifthenelse{\equal{\@idioma}{pt-br}}{
 		\gdef\@majorfield{Engenharia e Ciências Térmicas}
-		\gdef\ALG@name{Energia e Engenharia Térmica}
+		\floatname{algorithm}{Algoritmo}
 	}{ %en-us
 		\gdef\@majorfield{Thermal Science and Engineering}
-		\gdef\ALG@name{Energy and Thermal Engineering}
+		\floatname{algorithm}{Algorithm}
 	}
 	% definindo o nome para o sumário
 	\ifthenelse{\equal{\@idioma}{pt-br}}{
@@ -224,9 +227,6 @@
 \def\coorientadorUniversidade#1{\gdef\@coorientadorUniversidade{#1}}
 
 \def\@coorientador{\@empty}
-
-% PUCPR color
-\definecolor{PUCPRColor}{RGB}{127, 26, 57}
 
 % -- LINKS SETUP --
 
@@ -275,64 +275,130 @@
 % box for titles
 \RequirePackage{adjustbox}
 
-% style for chapters
-%\titleformat{\chapter}[display]
-%{\Huge}%\filleft}
-%{
-%  \minsizebox{!}{70pt}{\colorbox{PUCPRColor}{\color{white}\thechapter}}
-%}
-%{1.2ex}
-%{}
+% style for chapters — rótulo "CAPÍTULO N" e título centralizados, em negrito
+\titleformat{\chapter}[display]
+  {\normalfont\normalsize\bfseries\filcenter}
+  {\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {1\baselineskip}
+  {\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{1.5\baselineskip}
+% capítulos não numerados (pré-textuais): centralizados, sem o rótulo
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\normalsize\bfseries}
+  {}
+  {0pt}
+  {\MakeUppercase}
 
 % style for sections
 \titleformat{\section}[hang]
-{\Large}
-{
-  \colorbox{PUCPRColor}{\color{white} \thesection}
-}
-{1ex}
-{\scshape}
+  {\normalfont\normalsize}
+  {\thesection}
+  {1em}
+  {\MakeUppercase}
+\titlespacing*{\section}{0pt}{1.5\baselineskip}{1.5\baselineskip}
+
 
 % style for subsections
 \titleformat{\subsection}[hang]
-{\large}
-{
-  \colorbox{PUCPRColor}{\color{white} \thesubsection}
-}
-{1ex}
-{\scshape}
+  {\normalfont\normalsize\bfseries}
+  {\thesubsection}
+  {1em}
+  {}
+\titlespacing*{\subsection}{0pt}{1.5\baselineskip}{1.5\baselineskip}
 
 % style for subsubsections
+\renewcommand{\thesubsubsection}{\thesection.\arabic{subsubsection}}
 \titleformat{\subsubsection}[hang]
-{\normalsize}
-{}
-{0ex}
-{\bfseries\scshape}
+  {\normalfont\normalsize}
+  {\thesubsubsection}
+  {1em}
+  {}
+\titlespacing*{\subsubsection}{0pt}{1.5\baselineskip}{1.5\baselineskip}
+
+% style for subsubsubsections
+\titleformat{\paragraph}[hang]
+  {\normalfont\normalsize}
+  {\theparagraph}
+  {1em}
+  {}
+\titlespacing*{\paragraph}{0pt}{1.5\baselineskip}{1.5\baselineskip}
+
+% style for caption
+\DeclareCaptionFont{fonteDez}{\fontsize{10}{12}\selectfont}
+\captionsetup{
+  font=fonteDez,
+  singlelinecheck=false,
+  justification=centering,
+  skip=0.5\baselineskip
+}
 
 % remove line headers
 \renewcommand{\headrulewidth}{0ex}
 
 % style for headers and footers
+% Paginação no alto, à direita, a 2 cm da borda superior.
+% Em impressão frente e verso, a posição horizontal deve alternar:
+% lado externo à direita nas páginas ímpares e à esquerda nas pares.
 \newcommand{\setfancyhf} {
   \fancyhf{}
-  \fancyhead[RO]{{\footnotesize\leftmark}}
-  \fancyhead[LE]{{\footnotesize\rightmark}}
+  % marca do capítulo exibida no cabeçalho
+  \renewcommand{\headrulewidth}{0pt}
+  \setlength{\headheight}{14pt}
+  \setlength{\headsep}{1cm}
   \fancyfoot[RE, LO]{}
-  \fancyfoot[C]{\thepage}
 }
 
 % -- Omissor de listagens não usadas
 \usepackage[figure,table,quadro,algorithm,lstlisting]{totalcount}
 \newcommand\conditionalLoFigures{%
-  \iftotalfigures\listoffigures\addcontentsline{toc}{chapter}{\listfigurename}\fi}
+  \iftotalfigures
+    \chapter*{\listfigurename}%
+    \@mkboth{\MakeUppercase\listfigurename}{\MakeUppercase\listfigurename}%
+    \phantomsection
+    \pucpr@orig@addcontentsline{toc}{chapter}{\listfigurename}%
+    \@starttoc{lof}%
+  \fi}
 \newcommand\conditionalLoTables{%
-  \iftotaltables\listoftables\addcontentsline{toc}{chapter}{\listtablename}  \fi}
+  \iftotaltables
+    \chapter*{\listtablename}%
+    \@mkboth{\MakeUppercase\listtablename}{\MakeUppercase\listtablename}%
+    \phantomsection
+    \pucpr@orig@addcontentsline{toc}{chapter}{\listtablename}%
+    \@starttoc{lot}%
+  \fi}
 \newcommand\conditionalLoQuadros{%
-  \iftotaltables\listofquadros\addcontentsline{toc}{chapter}{\listquadroname} \fi}
+  \iftotalquadros
+    \chapter*{\listquadroname}%
+    \@mkboth{\MakeUppercase\listquadroname}{\MakeUppercase\listquadroname}%
+    \phantomsection
+    \pucpr@orig@addcontentsline{toc}{chapter}{\listquadroname}%
+    \@starttoc{los}%
+  \fi}
 \newcommand\conditionalLoAlgoritmos{%
-  \iftotaltables\listofalgorithms\addcontentsline{toc}{chapter}{\listalgorithmname}\fi}    
+  \iftotalalgorithms
+    \chapter*{\listalgorithmname}%
+    \@mkboth{\MakeUppercase\listalgorithmname}{\MakeUppercase\listalgorithmname}%
+    \phantomsection
+    \pucpr@orig@addcontentsline{toc}{chapter}{\listalgorithmname}%
+    \@starttoc{loa}%
+  \fi}
 \newcommand\conditionalLoCodigos{%
-  \iftotallstlistings\lstlistoflistings\addcontentsline{toc}{chapter}{\lstlistlistingname}\fi}
+  \iftotallstlistings
+    \chapter*{\lstlistlistingname}%
+    \@mkboth{\MakeUppercase\lstlistlistingname}{\MakeUppercase\lstlistlistingname}%
+    \phantomsection
+    \pucpr@orig@addcontentsline{toc}{chapter}{\lstlistlistingname}%
+    \@starttoc{lol}%
+  \fi}
+
+  \newcommand{\dedicationpage}{%
+  \IfFileExists{frontmatter/dedication.tex}{%
+    \chapter*{Dedicatória}%
+    \phantomsection
+    \pucpr@orig@addcontentsline{toc}{chapter}{Dedicatória}%
+    \input{frontmatter/dedication}%
+    \clearpage
+  }{}}
   
 % -- FRONTMATTER --
 
@@ -359,11 +425,14 @@
   % reset fancy headers
   \setfancyhf
 
+  % oculta cabeçalho/rodapé no restante do pré-textual
+  \pagestyle{empty}
+
   % set head witdth
   \setlength{\headwidth}{\textwidth}
 
   % custom titles
-  
+
   \ifthenelse{\equal{\@idioma}{pt-br}}{
   	\renewcommand{\contentsname}{Sumário}
 	  \renewcommand{\listfigurename}{Lista de Figuras}
@@ -373,10 +442,11 @@
 	  \renewcommand{\lstlistingname}{Código} % Caption name of code snippets
 	  \renewcommand{\lstlistlistingname}{Lista de Códigos-fonte}
 	  \def\listacronymname{Lista de Acrônimos}
+    \def\listsymbolsname{Lista de Símbolos}
 	  \renewcommand{\bibname}{Referências}
 	  \def\acknowledgmentsname{Agradecimentos}
   }{ %en-us
-	  \renewcommand{\contentsname}{Contents}
+    \renewcommand{\contentsname}{Contents}	  
 	  \renewcommand{\listfigurename}{List of Figures}
 	  \renewcommand{\listtablename}{List of Tables}
 	  %\renewcommand{\listquadroname}{List of Charts (?)}	  
@@ -384,6 +454,7 @@
 	  \renewcommand{\lstlistingname}{Code} % Caption name of code snippets
 	  \renewcommand{\lstlistlistingname}{List of Codes}
 	  \def\listacronymname{List of Acronyms}
+    \def\listsymbolsname{List of Symbols}
 	  \renewcommand{\bibname}{References}
 	  \def\acknowledgmentsname{Acknowledgements}
   }
@@ -460,10 +531,13 @@
 
   \clearpage
   
+  % insert list of symbols
+  \symbolslist
+
   % initializes the counter
   % \setcounter{page}{1}
   % insert table of contents
-  \tableofcontents  
+  \tableofcontents
   %\clearpage
 }
 
@@ -733,12 +807,13 @@
   \onehalfspacing
 }
 
-% -- ACKNOWLEDGMENTS --
-\newcommand{\acknowledgments} {
-  \phantomsection
-  \chapter*{\acknowledgmentsname}
-  \input{frontmatter/agradecimentos}
-}
+\newcommand{\acknowledgments}{%
+  \IfFileExists{frontmatter/agradecimentos.tex}{%
+    \chapter*{\acknowledgmentsname}%
+    \phantomsection
+    \pucpr@orig@addcontentsline{toc}{chapter}{\acknowledgmentsname}%
+    \input{frontmatter/agradecimentos}%
+  }{}}
 
 % -- CITATION PAGE --
 \newcommand{\citationpage} {
@@ -786,30 +861,52 @@
 
 \RequirePackage{acronym}
 
-% custom style for acronyms
-\newcommand{\acronyms}{
+\newcommand{\acronyms}{%
+  \IfFileExists{frontmatter/glossary.tex}{%
+    \chapter*{\listacronymname}%
+    \phantomsection
+    \pucpr@orig@addcontentsline{toc}{chapter}{\listacronymname}%
+    \input{frontmatter/glossary}%
+    \clearpage
+  }{}}
+
+% -- LISTA DE SÍMBOLOS --
+
+\newcommand{\symbolslist}{%
+  \IfFileExists{frontmatter/symbols.tex}{%
+    \chapter*{\listsymbolsname}%
+    \phantomsection
+    \pucpr@orig@addcontentsline{toc}{chapter}{\listsymbolsname}%
+    \input{frontmatter/symbols}%
+    \clearpage
+  }{}}
+
+% ambiente das entradas: símbolo + significado
+\newenvironment{simbolos}
+  {\begin{spacing}{0.5}\begin{description}%
+   \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}}
+  {\end{description}\end{spacing}}
+
+% ABSTRACT
+
+\newenvironment{abstract}{
+  \null
+  \begin{center}
+    \normalsize{\textbf{ABSTRACT}}
+  \end{center}
   \phantomsection
-  \addcontentsline{toc}{chapter}{\listacronymname}
-  \chapter*{\listacronymname}
-  \input{frontmatter/glossary}
-  \clearpage
+  \pucpr@orig@addcontentsline{toc}{chapter}{ABSTRACT}%
 }
 
-% -- ABSTRACT --
-\newenvironment{abstract}{
-  \null %\vfill
-  \begin{center}
-    \bfseries    
-    Abstract
-  \end{center}
-}
+% RESUMO
 
 \newenvironment{resumo}{
-  \null %\vfill
+  \null
   \begin{center}
-    \bfseries    
-    Resumo
-  \end{center}  
+    \normalsize{\textbf{RESUMO}}
+  \end{center}
+  \phantomsection
+  \pucpr@orig@addcontentsline{toc}{chapter}{RESUMO}%
 }
 
 % -- Citacao longa
@@ -824,21 +921,14 @@
 \def\palavraschave#1{~\\\noindent \textbf{Palavras-chave}:~{#1}}
 \def\keywords#1{~\\\noindent \textbf{Key-words}:~{#1}}
 
-\newcommand{\abstractpage} {
-	% set empty style for this page (no headers and footers)
-  %	\thispagestyle{empty}
-	\ifthenelse{\equal{\@idioma}{pt-br}}{
-		% apresenta pt-br e dps en-us
-		\input{frontmatter/resumo}		
-		\clearpage
-		\input{frontmatter/abstract}	
-		\clearpage
-	}{ % aqui faz o contrário
-		\input{frontmatter/abstract}			
-		\clearpage
-		\input{frontmatter/resumo}		
-		\clearpage
-	}
+\newcommand{\abstractpage}{%
+  \ifthenelse{\equal{\@idioma}{pt-br}}{%
+    \IfFileExists{frontmatter/resumo.tex}{\input{frontmatter/resumo}\clearpage}{}%
+    \IfFileExists{frontmatter/abstract.tex}{\input{frontmatter/abstract}\clearpage}{}%
+  }{%
+    \IfFileExists{frontmatter/abstract.tex}{\input{frontmatter/abstract}\clearpage}{}%
+    \IfFileExists{frontmatter/resumo.tex}{\input{frontmatter/resumo}\clearpage}{}%
+  }%
 }
 
 % -- MAIN MATTER --
@@ -854,6 +944,11 @@
 
   % reset chapter counter
   \setcounter{chapter}{0}
+
+  % reativa a paginação visível a partir do capítulo 1
+  \pagestyle{fancy}
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
 }
 
 % -- BACKMATTER --
@@ -906,3 +1001,74 @@
 }
 
 \lstset{style=codeSnippet}
+
+% =====================================================================
+%  SUMÁRIO CONFORME O GUIA DE TRABALHOS ACADÊMICOS DA PUCPR
+%  (NBR 6027/2012 + NBR 6024/2012)
+% =====================================================================
+\makeatletter
+
+% (1) Elementos pré-textuais NÃO entram no sumário --------------------
+\newif\ifpucpr@pretextual
+\pretocmd{\frontmatter}{\pucpr@pretextualtrue}{}{}
+\pretocmd{\mainmatter}{\pucpr@pretextualfalse}{}{}
+\pretocmd{\backmatter}{\pucpr@pretextualfalse}{}{}
+
+% (1b) 'plain' (usado por \chapter*) fica vazio no pré-textual --------
+\let\pucpr@ps@plain\ps@plain
+\def\ps@plain{\ifpucpr@pretextual\ps@empty\else\pucpr@ps@plain\fi}
+
+\let\pucpr@orig@addcontentsline\addcontentsline
+\renewcommand{\addcontentsline}[3]{%
+  \ifpucpr@pretextual
+  \else
+    \pucpr@orig@addcontentsline{#1}{#2}{#3}%
+  \fi}
+
+% (2) Sem número no pré-textual; número no alto, à direita, no textual
+
+% (3) Profundidade: até seção quaternária (2.2.2.1) ------------------
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% (4) Entradas: indicativos à esquerda, títulos alinhados, pontilhado
+\newcommand*\pucpr@tocindent{4.5em}
+
+\def\pucpr@tocline#1#2#3#4{%
+  \ifnum #1>\c@tocdepth \else
+    \vskip \z@ \@plus.2\p@
+    {\leftskip \z@ \rightskip \@tocrmarg \parfillskip -\rightskip
+     \parindent \z@ \@afterindenttrue
+     \interlinepenalty\@M
+     \leavevmode
+     \@tempdima \pucpr@tocindent\relax
+     \advance\leftskip \@tempdima \null\nobreak\hskip -\leftskip
+     {#2{#3}}\nobreak
+     \leaders\hbox{$\m@th
+        \mkern \@dotsep mu\hbox{.}\mkern \@dotsep mu$}\hfill
+     \nobreak
+     \hb@xt@\@pnumwidth{\hfil\normalfont \normalcolor #4}%
+     \par}%
+  \fi}
+
+\def\l@chapter#1#2{\pucpr@tocline{-1}{\bfseries\MakeUppercase}{#1}{#2}}
+\def\l@section#1#2{\pucpr@tocline{1}{\MakeUppercase}{#1}{#2}}
+\def\l@subsection#1#2{\pucpr@tocline{2}{\bfseries}{#1}{#2}}
+\def\l@subsubsection#1#2{\pucpr@tocline{3}{}{#1}{#2}}
+\def\l@paragraph#1#2{\pucpr@tocline{4}{}{#1}{#2}}
+\def\l@subparagraph#1#2{\pucpr@tocline{5}{}{#1}{#2}}
+
+% (5) Título centralizado, negrito, maiúsculas, sem numeração --------
+\renewcommand{\tableofcontents}{%
+  \clearpage
+  \phantomsection
+  \pdfbookmark[1]{\contentsname}{toc}%
+  \@mkboth{\MakeUppercase{\contentsname}}{\MakeUppercase{\contentsname}}%
+  \noindent{\centering\textbf{\MakeUppercase{\contentsname}}\par}%
+  \vspace{0.5\baselineskip}%
+  \singlespacing
+  \@starttoc{toc}%
+  \onehalfspacing
+}
+
+\makeatother
