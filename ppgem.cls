@@ -23,7 +23,7 @@
   bottom=3.5cm,
   footskip=1.5cm,
   footnotesep=1cm,
-%  twoside,
+  %twoside,
   a4paper
 ]{geometry}
 
@@ -141,11 +141,11 @@
 		\ifthenelse{\equal{\@idioma}{pt-br}}{
 			\gdef\@tipotitulocompleto{Mestrado em Engenharia Mecânica}
 			\gdef\@tipotitulo{Mestre}
-			\gdef\@tipodocumentoextenso{Dissertação}			
+			\gdef\@tipodocumentoextenso{Dissertação de Mestrado}			
 		}{ %en-us
 			\gdef\@tipotitulocompleto{Masters in Mechanical Engineering}
 			\gdef\@tipotitulo{Master}
-			\gdef\@tipodocumentoextenso{Thesis}
+			\gdef\@tipodocumentoextenso{Master Thesis}
 		}
 	}{ 
 		% phd
@@ -153,11 +153,11 @@
 			\ifthenelse{\equal{\@idioma}{pt-br}}{
 				\gdef\@tipotitulocompleto{Doutorado em Engenharia Mecânica}
 				\gdef\@tipotitulo{Doutor}
-				\gdef\@tipodocumentoextenso{Tese}
+				\gdef\@tipodocumentoextenso{Tese de Doutorado}
 			}{ %en-us
 				\gdef\@tipotitulocompleto{PhD in Mechanical Engineering}
 				\gdef\@tipotitulo{PhD}
-				\gdef\@tipodocumentoextenso{Dissertation}
+				\gdef\@tipodocumentoextenso{PhD Dissertation}
 			}
 		}{ 
 			% pdm
@@ -169,7 +169,7 @@
 				}{ %en-us
 					\gdef\@tipotitulocompleto{Masters in Mechanical Engineering}
 					\gdef\@tipotitulo{Master}
-					\gdef\@tipodocumentoextenso{Thesis Project}
+					\gdef\@tipodocumentoextenso{Master Thesis Project}
 				}
 			}{
 				% pdd
@@ -180,7 +180,7 @@
 				}{ %en-us
 					\gdef\@tipotitulocompleto{PhD in Mechanical Engineering}
 					\gdef\@tipotitulo{PhD}
-					\gdef\@tipodocumentoextenso{Dissertation Project}
+					\gdef\@tipodocumentoextenso{PhD Dissertation Project}
 				}
 			}
 		}
@@ -196,10 +196,10 @@
 	% definindo o nome para o sumário
 	\ifthenelse{\equal{\@idioma}{pt-br}}{
 		\renewcommand{\listquadroname}{Lista de Quadros}	
-%		\newcommand{\listschemename}{Lista of Charts}	
+  %	\newcommand{\listschemename}{Lista of Charts}	
 	}{
 		\renewcommand{\listquadroname}{List of Charts}		
-%		\newcommand{\listschemename}{Lista de Quadros}	
+  %	\newcommand{\listschemename}{Lista de Quadros}	
 	}			
 	
 	% definindo idioma do documento por conta dos headers
@@ -276,13 +276,13 @@
 \RequirePackage{adjustbox}
 
 % style for chapters
-\titleformat{\chapter}[display]
-{\Huge}%\filleft}
-{
-  \minsizebox{!}{70pt}{\colorbox{PUCPRColor}{\color{white}\thechapter}}
-}
-{1.2ex}
-{}
+%\titleformat{\chapter}[display]
+%{\Huge}%\filleft}
+%{
+%  \minsizebox{!}{70pt}{\colorbox{PUCPRColor}{\color{white}\thechapter}}
+%}
+%{1.2ex}
+%{}
 
 % style for sections
 \titleformat{\section}[hang]
@@ -388,33 +388,35 @@
 	  \def\acknowledgmentsname{Acknowledgements}
   }
   
-  % insert dedication page
-  \dedicationpage
-
-  %insert citation page
-  \citationpage
-
   % reseta contadores de página para iniciar daqui  
   % \pagestyle{plainheader}
-  \setcounter{page}{1}  
-  
-  % insert abstract
-  \abstractpage
+  \setcounter{page}{1}
+
+  % insert dedication page
+  %\dedicationpage
 
   % insert acknowledgements
   \acknowledgments
 
-	% initializes the counter
-  % \setcounter{page}{1}
-  % insert table of contents
-  \tableofcontents  
-  %\clearpage
+  \clearpage
+
+  %insert citation page
+  \citationpage
+
+  \clearpage
+
+  % insert abstract
+  \abstractpage
+
+  \clearpage
 
   % insert list of figures
   \phantomsection
   %\listoffigures
   \conditionalLoFigures
-    
+
+  \clearpage
+
   % insert list of tables
   \phantomsection
   % \setcounter{page}{13}
@@ -422,6 +424,8 @@
 	\conditionalLoTables
   % \addcontentsline{toc}{chapter}{\listtablename}  
   % \clearpage
+  
+  \clearpage
 
   % inserts list of charts
   \phantomsection
@@ -429,7 +433,7 @@
 	\conditionalLoQuadros
   % \listofquadros
   % \addcontentsline{toc}{chapter}{\listquadroname} 
-  
+
   \clearpage
 
   % insert list of algorithms
@@ -453,6 +457,14 @@
   % insert list of abbreviations/acronyms
   % \setcounter{page}{21}
   \acronyms
+
+  \clearpage
+  
+  % initializes the counter
+  % \setcounter{page}{1}
+  % insert table of contents
+  \tableofcontents  
+  %\clearpage
 }
 
 % -- TITLE/COVER --
@@ -701,7 +713,7 @@
 				}			
 			}{ %en-us
         \fontsize{10pt}{12pt}\selectfont
-				\@tipodocumentoextenso ~presented to the \textit{Mechanical Engineering Graduate Program} as a partial requirement for the degree of  \@tipotitulo ~in Mechanical Engineering.\\
+				\@tipodocumentoextenso ~presented to the \textit{Graduate Program in Mechanical Engineering} as a partial requirement for the degree of \@tipotitulo ~in Mechanical Engineering.\\
 				\textsc{\textbf{Major Field}}: \@majorfield\\
 				\vspace{\baselineskip} \\
         \textsc{\textbf{Supervisor}: \@orientador} \\
@@ -750,25 +762,25 @@
 
 % -- DEDICATION --
 
-\newcommand{\dedicationpage} {
-  \newpage
-  % set empty style for this page (no headers and footers)
-  \thispagestyle{empty}
-
-  \phantomsection
-  
-  % \null \vspace{\stretch{1}}
-  \null \vfill
-
-  \begin{flushright}
-    \input{frontmatter/dedication}
-  \end{flushright}
-
-  % \vspace{\stretch{4}} \null
-  
-  % insert pages for alignment
-  \clearpage
-}
+%\newcommand{\dedicationpage} {
+%  \newpage
+%  % set empty style for this page (no headers and footers)
+%  \thispagestyle{empty}
+%
+%  \phantomsection
+%  
+%  % \null \vspace{\stretch{1}}
+%  \null \vfill
+%
+%  \begin{flushright}
+%    \input{frontmatter/dedication}
+%  \end{flushright}
+%
+%  % \vspace{\stretch{4}} \null
+%  
+%  % insert pages for alignment
+%  \clearpage
+%}
 
 % -- ACRONYMS/ABBREVIATIONS --
 
