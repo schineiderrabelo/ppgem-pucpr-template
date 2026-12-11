@@ -1,7 +1,7 @@
 # LaTeX Template for PPGEM-PUCPR
 
 ## Description
-LaTeX template for Master/PhD research thesis/dissertation developed at the Graduate Program in Mechanical Engineering (PPGEM) from the Pontifical Catholic University of Paraná (PUCPR).
+LaTeX template developed for Master/PhD research thesis/dissertation at the Graduate Program in Mechanical Engineering (PPGEM) from the Pontifical Catholic University of Paraná (PUCPR).
 
 ## Contributing
 
@@ -9,4 +9,4 @@ This template is a fork from the PPGIa template developed by Jean Paul Barddal. 
 
 ## Contact
 
-This template has been developed by William Schineider Rabelo (william.rabelo@pucpr.edu.br)
+This template has been modified and further developed by William Schineider Rabelo (william.rabelo@pucpr.edu.br)
