@@ -19,14 +19,20 @@
 % page geometry
 \RequirePackage[
   a4paper,
-  headheight=2cm,
-  top=3cm,
   left=3cm,
   right=2cm,
   bottom=2cm,
   footskip=1.5cm,
   footnotesep=1cm
 ]{geometry}
+
+% número de página a 2 cm da borda superior; texto a 3 cm
+\geometry{
+  includehead,
+  headheight=14pt,
+  headsep=0.6cm,
+  top=2cm
+}
 
 % export in PDF/X, PDF/A, etc...
 \RequirePackage{etoolbox}
@@ -37,8 +43,8 @@
 \RequirePackage{lipsum} 
 
 % language, font and encodings
-\RequirePackage{newpxtext,newpxmath}
 \RequirePackage[T1]{fontenc}
+\RequirePackage{newtxtext,newtxmath}
 
 %Referências no Formato ABNT:
 \RequirePackage[alf,bibjustif,abnt-etal-list=0,abnt-and-type=&]{abntex2cite}
@@ -242,17 +248,11 @@
 % -- ITEMS AND ENUMARATIONS --
 
 % reduce spacing for items and enumerations
-\let\saveditemize=\itemize
-\let\savedenditemize=\enditemize
-\renewenvironment{itemize}
-  {\begin{spacing}{0.5}\saveditemize}
-  {\savedenditemize\end{spacing}}
-
-\let\savedenumerate=\enumerate
-\let\savedendenumerate=\endenumerate
-\renewenvironment{enumerate}
-  {\begin{spacing}{0.5}\savedenumerate}
-  {\savedendenumerate\end{spacing}}
+\RequirePackage[shortlabels]{enumitem}
+\setlist[enumerate,1]{label=\alph*), labelindent=1.25cm, labelsep=0.5em,
+  leftmargin=*, itemsep=0pt, topsep=0.5\baselineskip}
+\setlist[enumerate,2]{label=--, labelindent=1.25cm, leftmargin=*, itemsep=0pt}
+\setlist[itemize]{label=--, labelindent=1.25cm, leftmargin=*, itemsep=0pt}
 
 % italic for quotes
 \let\savedquote\quote
@@ -275,19 +275,21 @@
 % box for titles
 \RequirePackage{adjustbox}
 
-% style for chapters — rótulo "CAPÍTULO N" e título centralizados, em negrito
-\titleformat{\chapter}[display]
-  {\normalfont\normalsize\bfseries\filcenter}
-  {\MakeUppercase{\chaptertitlename}\ \thechapter}
-  {1\baselineskip}
+% seções primárias — negrito, maiúsculas, sem a palavra "capítulo" (guia 2.4.2)
+\titleformat{\chapter}[hang]
+  {\normalfont\normalsize\bfseries}
+  {\thechapter}
+  {1em}
   {\MakeUppercase}
 \titlespacing*{\chapter}{0pt}{0pt}{1.5\baselineskip}
-% capítulos não numerados (pré-textuais): centralizados, sem o rótulo
+
+% títulos não numerados — centralizados, negrito, maiúsculas (guia 2.4.1)
 \titleformat{name=\chapter,numberless}[display]
-  {\normalfont\normalsize\bfseries}
+  {\normalfont\normalsize\bfseries\filcenter}
   {}
   {0pt}
   {\MakeUppercase}
+\titlespacing*{name=\chapter,numberless}{0pt}{0pt}{1.5\baselineskip}
 
 % style for sections
 \titleformat{\section}[hang]
@@ -314,6 +316,15 @@
   {1em}
   {}
 \titlespacing*{\subsubsection}{0pt}{1.5\baselineskip}{1.5\baselineskip}
+
+% seções quinárias — sem negrito, minúsculas (guia 2.4.2)
+\renewcommand{\theparagraph}{\thesubsubsection.\arabic{paragraph}}
+\titleformat{\paragraph}[hang]
+  {\normalfont\normalsize}
+  {\theparagraph}
+  {1em}
+  {}
+\titlespacing*{\paragraph}{0pt}{1.5\baselineskip}{1.5\baselineskip}
 
 % style for subsubsubsections
 \titleformat{\paragraph}[hang]
@@ -404,13 +415,12 @@
 
 \renewcommand{\frontmatter} {
     
-  % set roman page numbering
-  \pagenumbering{roman}
+ % algarismos arábicos; a capa não é contada (guia 2.3 d)
+  \pagenumbering{arabic}
+  \setcounter{page}{0}
+  \pagestyle{empty}
 
-  % set page style
-  \pagestyle{fancy}
-
-  % create cover
+  % capa
   \maketitle
   
   % creates back cover
@@ -645,6 +655,7 @@
 			Espaço dedicado para a ficha catalográfica. Não alterar.
 		\end{center}
 		\vfill
+    \addtocounter{page}{-1}% ficha catalográfica não é contada (guia 2.3 f)
 	}{		
     \chead{} % limpa logo da puc no head
   	\cfoot{}
@@ -658,6 +669,7 @@
 				}
     	    \end{center}
 		\end{figure}
+    \addtocounter{page}{-1}% ficha catalográfica não é contada (guia 2.3 f)
 	}
 }
 
@@ -936,12 +948,6 @@
 \renewcommand{\mainmatter} {
   \clearpage
 
-  % reset page counter
-  \setcounter{page}{1}
-
-  % set arabic page numbering
-  \pagenumbering{arabic}
-
   % reset chapter counter
   \setcounter{chapter}{0}
 
@@ -949,6 +955,7 @@
   \pagestyle{fancy}
   \fancyhf{}
   \renewcommand{\headrulewidth}{0pt}
+  \fancyhead[R]{\thepage}% 2 cm da borda superior e direita (guia 2.3 b)
 }
 
 % -- BACKMATTER --
@@ -1028,8 +1035,8 @@
 % (2) Sem número no pré-textual; número no alto, à direita, no textual
 
 % (3) Profundidade: até seção quaternária (2.2.2.1) ------------------
-\setcounter{secnumdepth}{3}
-\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{4}% até seção quinária (guia 2.4.2)
+\setcounter{tocdepth}{4}
 
 % (4) Entradas: indicativos à esquerda, títulos alinhados, pontilhado
 \newcommand*\pucpr@tocindent{4.5em}
