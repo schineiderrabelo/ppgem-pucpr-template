@@ -15,3 +15,5 @@
 *.xmpi
 validation-checks.txt
 VALIDATION.md
+AUDIT.md
+CHANGELOG.md
