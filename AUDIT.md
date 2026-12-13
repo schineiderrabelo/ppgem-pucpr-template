@@ -1,7 +1,5 @@
 # Existing-code audit and change rationale
 
-The entire original 1,081-line class was inspected. The ZIP contains the same class as the separately uploaded source. Its original PDF/log were retained as visual and diagnostic baselines; the unmodified source is `ppgem_original.cls`. The source itself was not edited in place.
-
 | Original area (line numbers) | Findings and disposition |
 |---|---|
 | 11–48: base class, geometry, PDF/export, fonts | A4 and oneside correct; header-inclusive geometry and later headsep changes made top margin indirect. Dynamic `[\today]` minimum package date fragile. PDF/A mode lacked metadata file. Fixed geometry, stable package loading, optional genuine font mode. |

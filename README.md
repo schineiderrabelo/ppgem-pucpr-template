@@ -1,6 +1,8 @@
 # PPGEM / PUCPR digital thesis class — v0.1.0
 
-A revised version of William Schineider Rabelo's original class. This is a tested candidate, not an institutional certification. See COMPLIANCE.md and VALIDATION.md for exceptions and scope.
+Thesis/Dissertation LaTeX template for the Graduate Program in Mechanical Engineering (PPGEM) from the Pontifical Catholic University of Paraná (PUCPR) developed by William Schineider Rabelo.
+
+Contact: william.rabelo@pucpr.edu.br
 
 ## Installation and build
 

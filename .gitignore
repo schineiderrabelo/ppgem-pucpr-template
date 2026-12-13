@@ -13,3 +13,5 @@
 *.gz
 *.toc
 *.xmpi
+validation-checks.txt
+VALIDATION.md
