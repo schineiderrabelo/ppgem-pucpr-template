@@ -54,17 +54,18 @@ Abaixo temos também um exemplo de código-fonte (Código \ref{cod:fibonacci}), 
 	
 \lipsum[2-4]		
 
+\subsection{Uma subseção de exemplo}
 \subsubsection{Uma subsubseção de exemplo}
 
 Um exemplo de citação da Figura \ref{fig:logopucpr}.
 
 \begin{figure}[!t]
 	\centering
+	\caption{A logo da PUCPR.}\label{fig:logopucpr}
 	\resizebox{0.5\textwidth}{!}{
 		\includegraphics{template/PUCPR_logo_1.jpg}
 	}
-	\caption{A logo da PUCPR.}
-	\label{fig:logopucpr}
+	\fonte{PUCPR (imagem fornecida no modelo).}
 \end{figure}	
 
 \lipsum[2-4]	
@@ -87,7 +88,7 @@ Abaixo temos um exemplo de Quadro \ref{quad:quadro}.
 \begin{quadro}
 \centering
 \caption{Quadro tal e tal.} \label{quad:quadro}
-\begin{tabular}{c|c}
+\begin{tabular}{|c|c|}
 \hline
 Coluna 1 & Coluna 2 \\
 \hline
@@ -95,7 +96,7 @@ Coluna 1 & Coluna 2 \\
 123 & 456\\
 \hline
 \end{tabular}
-
+\fonte{Dados ilustrativos do modelo.}
 \end{quadro}
 
 \lipsum[2-4]	
@@ -108,7 +109,7 @@ Agora um exemplo da Tabela \ref{tab:tabela}.
 	\centering
 	\caption{Uma tabela com dados.}
 	\label{tab:tabela}
-	\begin{tabular}{|c|c|}
+	\begin{tabular}{cc}
 		\hline
 		Coluna 1 & Coluna 2 \\
 		\hline
@@ -116,6 +117,7 @@ Agora um exemplo da Tabela \ref{tab:tabela}.
 		56 & 78 \\
 		\hline	
 	\end{tabular}
+\fonte{Dados ilustrativos do modelo.}
 \end{table}
 
 \lipsum[2-4]	

@@ -1,0 +1,2 @@
+main: 31 pages; A4, footer sequence/position, nonblank pages, ToC links, bookmarks and metadata PASS
+test_ppgem: 24 pages; A4, footer sequence/position, nonblank pages, ToC links, bookmarks and metadata PASS
