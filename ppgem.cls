@@ -264,7 +264,7 @@
       como requisito parcial para obtenção do título de \ppgem@degree{} em Engenharia Mecânica.\par
       \medskip Área de Concentração: \ppgem@majorfield\par\medskip Orientador: \@orientador\par
       \ifdefempty{\@coorientador}{}{Coorientador: \@coorientador\par}}
-    {\ppgem@type{} presented to the \@program{} at \@university{}
+    {\ppgem@type{} presented to the \@program{} at the \@university{}
       as a partial requirement for the degree of \ppgem@degree{} in Mechanical Engineering.\par
       \medskip \textbf{Major Field:} \ppgem@majorfield\par\medskip \textbf{Supervisor:} \@orientador\par
       \ifdefempty{\@coorientador}{}{\textbf{Co-supervisor:} \@coorientador\par}}%
