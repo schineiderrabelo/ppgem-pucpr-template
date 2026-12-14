@@ -28,7 +28,7 @@ Store the university and program names in normal capitalization, without abbrevi
 \program{Graduate Program in Mechanical Engineering}
 ```
 
-The class's shared `\ppgem@institutionheading` macro renders these names in uppercase, appends ` - PUCPR` and ` - PPGEM`, and includes the school name on both pages. The description paragraph on page 2 uses the original metadata without modification. When migrating from v0.1.0, remove any existing abbreviations from these four setters and restore normal capitalization; otherwise abbreviations may appear twice or remain in the description. Keep the rest of your actual `main.tex` unchanged. The same convention applies in Portuguese.
+The class's shared `\ppgem@institutionheading` macro renders these names in uppercase, appends ` – PUCPR` and ` – PPGEM`, and includes the school name on both pages. The description paragraph on page 2 uses the original metadata without modification. When migrating from v0.1.0, remove any existing abbreviations from these four setters and restore normal capitalization; otherwise abbreviations may appear twice or remain in the description. Keep the rest of your actual `main.tex` unchanged. The same convention applies in Portuguese.
 
 ## Zotero integration: Citation Picker for Zotero (VS Code)
 
