@@ -1,6 +1,6 @@
 # PPGEM / PUCPR LaTeX Template — v0.1.0
 
-Thesis/Dissertation LaTeX template for the Graduate Program in Mechanical Engineering (PPGEM) from the Pontifical Catholic University of Paraná (PUCPR) developed by William Schineider Rabelo.
+Thesis/Dissertation LaTeX template for the Graduate Program in Mechanical Engineering (PPGEM), Pontifical Catholic University of Paraná (PUCPR) developed by William Schineider Rabelo.
 
 Contact: william.rabelo@pucpr.edu.br
 
