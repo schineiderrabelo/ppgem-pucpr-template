@@ -1,6 +1,5 @@
-# PPGEM / PUCPR digital thesis class — v0.1.0
-
-Thesis/Dissertation LaTeX template for the Graduate Program in Mechanical Engineering (PPGEM) from the Pontifical Catholic University of Paraná (PUCPR) developed by William Schineider Rabelo.
+# PPGEM / PUCPR LaTeX Template — v0.1.1
+Thesis/Dissertation LaTeX template for the Graduate Program in Mechanical Engineering (PPGEM), Pontifical Catholic University of Paraná (PUCPR) developed by William Schineider Rabelo.
 
 Contact: william.rabelo@pucpr.edu.br
 
@@ -16,6 +15,19 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error test_ppgem.tex
 If latexmk is unavailable, run `pdflatex main`, `bibtex main`, then `pdflatex main` repeatedly until references, list totals and page numbers stabilize (normally 2–3 more passes). In the validation environment `/usr/bin/bibtex` pointed to a missing alternatives target; a temporary PATH shim pointed to the real `/usr/bin/bibtex.original`. No such shim should be necessary in a normal installation. Start with clean generated auxiliaries after changing the class (`latexmk -C`; note that it removes the compiled PDF too).
 
 The default mode retains `pdfx` PDF/A-2b generation settings, not a certification. Keep `main.xmpdata` synchronized with your actual title, authors, language and keywords. Use `\documentclass[nopdfa]{ppgem}` for conventional PDF generation, if your submission policy permits it. The default pdfLaTeX fonts are the original newtx/TeX Gyre Termes family (Times-like). To use the actual institutional font, install Times New Roman legally on your machine, use `\documentclass[exactfont]{ppgem}` and compile with `latexmk -lualatex main.tex` or `latexmk -xelatex main.tex`. This optional branch was not tested with the genuine font here; validate all output before submission. No font files are distributed.
+
+## Institutional names on the cover and title page (v0.1.1)
+
+Store the university and program names in normal capitalization, without abbreviations, in `main.tex`:
+
+```latex
+\universidade{Pontifícia Universidade Católica do Paraná}
+\university{Pontifical Catholic University of Paraná}
+\programa{Programa de Pós-Graduação em Engenharia Mecânica}
+\program{Graduate Program in Mechanical Engineering}
+```
+
+The class's shared `\ppgem@institutionheading` macro renders these names in uppercase, appends ` - PUCPR` and ` - PPGEM`, and includes the school name on both pages. The description paragraph on page 2 uses the original metadata without modification. When migrating from v0.1.0, remove any existing abbreviations from these four setters and restore normal capitalization; otherwise abbreviations may appear twice or remain in the description. Keep the rest of your actual `main.tex` unchanged. The same convention applies in Portuguese.
 
 ## Zotero integration: Citation Picker for Zotero (VS Code)
 

@@ -1,6 +1,6 @@
---- ppgem_original.cls
-+++ ppgem.cls
-@@ -1,986 +1,390 @@
+--- ppgem_original.cls	2026-12-13 20:34:20.000000000 +0000
++++ ppgem.cls	2026-12-14 08:27:11.366500664 +0000
+@@ -1,986 +1,398 @@
 -% -------------------------------------------------------------------
 -%  @LaTeX-class-file{
 -%     filename        = "ppgem.cls",
@@ -62,7 +62,7 @@
 -
 -% indent first line of paragraph
 -\RequirePackage{indentfirst}
-+\ProvidesClass{ppgem}[2026/12/13 v0.1.0 PPGEM digital thesis class]
++\ProvidesClass{ppgem}[2026/12/14 v0.1.1 PPGEM digital thesis class]
  
 -% captions
 -\RequirePackage{caption}
@@ -1154,7 +1154,6 @@
 -  % add acknowledgments
 -  % \addcontentsline{toc}{chapter}{\acknowledgmentsname}
 -  % \acknowledgments
--}
 +% 4. Headings and paragraph-level lists (guide sections 2.4 and 2.5).
 +\titleformat{\chapter}[hang]{\normalfont\normalsize\bfseries}{\thechapter}{1em}{\MakeUppercase}
 +\titleformat{name=\chapter,numberless}[display]{\normalfont\normalsize\bfseries\filcenter}{}{0pt}{\MakeUppercase}
@@ -1200,21 +1199,28 @@
 +
 +% 6. Front matter: page counting and optional file handling.
 +\newcommand{\ppgem@cityyear}{\MakeUppercase{\@cidade}\par\@ano\par}
++% Keep institutional metadata in normal case without acronyms.
++% Apply uppercase and append abbreviations only in the two page headings.
++\newcommand{\ppgem@institutionheading}{%
++  {\centering\bfseries
++    \ppgem@ifpt{%
++      \MakeUppercase{\@universidade} - PUCPR\par
++      \MakeUppercase{\@escola}\par
++      \MakeUppercase{\@programa} - PPGEM\par
++    }{%
++      \MakeUppercase{\@university} - PUCPR\par
++      \MakeUppercase{\@school}\par
++      \MakeUppercase{\@program} - PPGEM\par
++    }%
++  }%
+ }
 +\renewcommand{\maketitle}{%
 +  \clearpage\thispagestyle{empty}%
 +  \begingroup\centering\normalfont\normalsize\bfseries\onehalfspacing
 +  \ifppgem@logo
 +    \IfFileExists{template/PUCPR_logo_2.jpg}{\includegraphics[height=2cm]{template/PUCPR_logo_2.jpg}\par\medskip}{}%
 +  \fi
-+  \ppgem@ifpt{%
-+    \MakeUppercase{\@universidade}\par
-+    \MakeUppercase{\@escola}\par
-+    \MakeUppercase{\@programa}\par
-+  }{%
-+    \MakeUppercase{\@university}\par
-+    \MakeUppercase{\@school}\par
-+    \MakeUppercase{\@program}\par
-+  }%
++  \ppgem@institutionheading
 +  \vfill\MakeUppercase{\@author}\par
 +  \vfill\MakeUppercase{\@title}\par
 +  \vfill\vfill\ppgem@cityyear
@@ -1223,6 +1229,7 @@
 +\newcommand{\backcover}{%
 +  \clearpage\thispagestyle{empty}%
 +  \begingroup\centering\normalfont\normalsize\onehalfspacing
++  \ppgem@institutionheading\vfill
 +  {\bfseries\MakeUppercase{\@author}\par}\vfill
 +  {\bfseries\MakeUppercase{\@title}\par}\vspace{2cm}
 +  \noindent\hfill\begin{minipage}{.55\textwidth}\setstretch{1}\normalfont\normalsize
@@ -1364,7 +1371,7 @@
  \definecolor{commentsColor}{RGB}{36, 161, 156}
  \definecolor{numColor}{RGB}{71, 96, 114}
  \definecolor{stringColor}{RGB}{205, 63, 62}
-@@ -995,87 +399,20 @@
+@@ -995,87 +407,20 @@
    numberstyle=\tiny\color{numColor},
    stringstyle=\color{stringColor},
    basicstyle=\ttfamily\footnotesize,

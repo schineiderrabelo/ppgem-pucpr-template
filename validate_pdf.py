@@ -17,6 +17,25 @@ for name, first, expected_pages in [('main', 18, 31), ('test_ppgem', 18, 24)]:
         elif i not in (3,4):  # Imported official sheets are not class-generated text.
             assert not footer, (name,i,footer)
         assert page.get_text().strip(), (name,i,'blank page')
+    # Institutional headings and prose use distinct display conventions.
+    if name == 'main':
+        uni = 'PONTIFICAL CATHOLIC UNIVERSITY OF PARANÁ - PUCPR'
+        prog = 'GRADUATE PROGRAM IN MECHANICAL ENGINEERING - PPGEM'
+        body = 'PhD Dissertation presented to the'
+        plain_uni = 'Pontifical Catholic University of Paraná'
+        plain_prog = 'Graduate Program in Mechanical Engineering'
+    else:
+        uni = 'PONTIFÍCIA UNIVERSIDADE CATÓLICA DO PARANÁ - PUCPR'
+        prog = 'PROGRAMA DE PÓS-GRADUAÇÃO EM ENGENHARIA MECÂNICA - PPGEM'
+        body = 'Dissertação de Mestrado apresentada'
+        plain_uni = 'Pontifícia Universidade Católica do Paraná'
+        plain_prog = 'Programa de Pós-Graduação em Engenharia Mecânica'
+    for page in (doc[0], doc[1]):
+        header = ' '.join(page.get_text().split())
+        assert uni in header and prog in header, (name, header)
+    prose = ' '.join(doc[1].get_text().replace('-\n', '').split()).split(body, 1)[1]
+    assert plain_uni in prose and plain_prog in prose, (name, prose)
+    assert 'PUCPR' not in prose and 'PPGEM' not in prose, (name, prose)
     toc = doc.get_toc()
     assert toc and toc[0][2] == first-1
     assert all(1 <= item[2] <= len(doc) for item in toc)

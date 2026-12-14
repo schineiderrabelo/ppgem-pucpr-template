@@ -1,8 +1,8 @@
 % PPGEM/PUCPR dissertation and thesis class.
-% Original author: William Schineider Rabelo (v0.0.1).
+% Author: William Schineider Rabelo (v0.0.1).
 % Revised implementation: digital, single-sided layout.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ppgem}[2026/12/13 v0.1.0 PPGEM digital thesis class]
+\ProvidesClass{ppgem}[2026/12/14 v0.1.1 PPGEM digital thesis class]
 
 % 1. Class options and dependencies
 \newif\ifppgem@pdfa
@@ -226,21 +226,28 @@
 
 % 6. Front matter: page counting and optional file handling.
 \newcommand{\ppgem@cityyear}{\MakeUppercase{\@cidade}\par\@ano\par}
+% Keep institutional metadata in normal case without acronyms.
+% Apply uppercase and append abbreviations only in the two page headings.
+\newcommand{\ppgem@institutionheading}{%
+  {\centering\bfseries
+    \ppgem@ifpt{%
+      \MakeUppercase{\@universidade} – PUCPR\par
+      \MakeUppercase{\@escola}\par
+      \MakeUppercase{\@programa} – PPGEM\par
+    }{%
+      \MakeUppercase{\@university} – PUCPR\par
+      \MakeUppercase{\@school}\par
+      \MakeUppercase{\@program} – PPGEM\par
+    }%
+  }%
+}
 \renewcommand{\maketitle}{%
   \clearpage\thispagestyle{empty}%
   \begingroup\centering\normalfont\normalsize\bfseries\onehalfspacing
   \ifppgem@logo
     \IfFileExists{template/PUCPR_logo_2.jpg}{\includegraphics[height=2cm]{template/PUCPR_logo_2.jpg}\par\medskip}{}%
   \fi
-  \ppgem@ifpt{%
-    \MakeUppercase{\@universidade}\par
-    \MakeUppercase{\@escola}\par
-    \MakeUppercase{\@programa}\par
-  }{%
-    \MakeUppercase{\@university}\par
-    \MakeUppercase{\@school}\par
-    \MakeUppercase{\@program}\par
-  }%
+  \ppgem@institutionheading
   \vfill\MakeUppercase{\@author}\par
   \vfill\MakeUppercase{\@title}\par
   \vfill\vfill\ppgem@cityyear
@@ -249,6 +256,7 @@
 \newcommand{\backcover}{%
   \clearpage\thispagestyle{empty}%
   \begingroup\centering\normalfont\normalsize\onehalfspacing
+  \ppgem@institutionheading\vfill
   {\bfseries\MakeUppercase{\@author}\par}\vfill
   {\bfseries\MakeUppercase{\@title}\par}\vspace{2cm}
   \noindent\hfill\begin{minipage}{.55\textwidth}\setstretch{1}\normalfont\normalsize
@@ -258,8 +266,8 @@
       \ifdefempty{\@coorientador}{}{Coorientador: \@coorientador\par}}
     {\ppgem@type{} presented to the \@program{} at \@university{}
       as a partial requirement for the degree of \ppgem@degree{} in Mechanical Engineering.\par
-      \medskip Major Field: \ppgem@majorfield\par\medskip Supervisor: \@orientador\par
-      \ifdefempty{\@coorientador}{}{Co-supervisor: \@coorientador\par}}%
+      \medskip \textbf{Major Field:} \ppgem@majorfield\par\medskip \textbf{Supervisor:} \@orientador\par
+      \ifdefempty{\@coorientador}{}{\textbf{Co-supervisor:} \@coorientador\par}}%
   \end{minipage}\par\vfill\vfill
   {\bfseries\ppgem@cityyear}
   \endgroup\clearpage
