@@ -1,13 +1,5 @@
-<<<<<<< HEAD
 # PPGEM / PUCPR LaTeX Template — v0.1.1
-=======
-<<<<<<< HEAD
-# PPGEM / PUCPR LaTeX Template — v0.1.0
 
-=======
-# PPGEM / PUCPR LaTeX Template — v0.1.1
->>>>>>> de4133f (Version 0.1.1)
->>>>>>> recovered-work
 Thesis/Dissertation LaTeX template for the Graduate Program in Mechanical Engineering (PPGEM), Pontifical Catholic University of Paraná (PUCPR) developed by William Schineider Rabelo.
 
 Contact: william.rabelo@pucpr.edu.br
