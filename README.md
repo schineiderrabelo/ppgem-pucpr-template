@@ -61,12 +61,12 @@ Use these commands with the existing class:
 
 | Purpose | LaTeX example |
 |---|---|
-| Parenthetical author–date citation | `\cite{knuth1984tex}` |
-| Narrative author–date citation | `\citeonline{knuth1984tex}` |
-| Citation with page locator | `\cite[p. 15]{knuth1984tex}` |
-| Multiple references | `\cite{firstKey,secondKey}` |
+| Parenthetical author–date citation | `\cite{rabeloDifferentialModellingHexane2025}` |
+| Narrative author–date citation | `\citeonline{rabeloDifferentialModellingHexane2025}` |
+| Citation with page locator | `\cite[p. 15]{rabeloDifferentialModellingHexane2025}` |
+| Multiple references | `\cite{firstKey, secondKey}` |
 
-`knuth1984tex` is the key in the supplied sample bibliography; `firstKey` and `secondKey` are placeholders. Replace them with actual keys in your exported file. For a direct quotation, use the actual page locator (15 is only an example). The class handles citation formatting; do not insert already formatted Zotero citation text into your chapter. Keep keys stable (pin them in BBT when appropriate) so that existing citations do not break after metadata edits.
+`rabeloDifferentialModellingHexane2025` is the key in the supplied sample bibliography; `firstKey` and `secondKey` are placeholders. Replace them with actual keys in your exported file. For a direct quotation, use the actual page locator (15 is only an example). The class handles citation formatting; do not insert already formatted Zotero citation text into your chapter. Keep keys stable (pin them in BBT when appropriate) so that existing citations do not break after metadata edits.
 
 ### 4. Compile and check the result
 

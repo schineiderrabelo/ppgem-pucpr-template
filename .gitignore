@@ -18,3 +18,10 @@ VALIDATION.md
 AUDIT.md
 CHANGELOG.md
 COMPLIANCE.md
+build-main.txt
+build-test.txt
+main.xmpdata
+ppgem-options.bib
+ppgem.diff
+test_ppgem.pdf
+test_ppgem.tex
